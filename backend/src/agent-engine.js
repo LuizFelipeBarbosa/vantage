@@ -120,9 +120,10 @@ function buildExplainMoveSpec(request, repository) {
 
 function buildOverlaySpec(request, repository) {
   const market = repository.market(request.marketId);
+  const marketName = trimTrailingPunctuation(market.title ?? market.id);
   const overlayIds = resolveOverlayIds(request, repository);
   const annotations = selectEvidenceEvents(request, repository).map((event) => event.id);
-  const overlayNames = overlayIds.map((id) => repository.seriesEntry(id).title ?? id);
+  const overlayNames = overlayIds.map((id) => seriesLabel(repository.seriesEntry(id)));
 
   return {
     dashboardTitle: `${market.title ?? market.id} overlay`,
@@ -137,7 +138,7 @@ function buildOverlaySpec(request, repository) {
       },
       {
         type: 'agentNarrative',
-        text: `${joinLabels(overlayNames)} is added as a recorded external layer beside ${market.title ?? market.id}. Read the shared movement as context rather than a causal claim.`,
+        text: `${joinLabels(overlayNames)} is added as a seeded comparison layer beside ${marketName}. Read the shared movement as context rather than a causal claim.`,
         confidence: 'medium',
         caveat: 'The overlay is normalized by the client; this backend only selects validated seed series and event annotations.',
         evidence: annotations.map((eventId) => {
@@ -151,6 +152,7 @@ function buildOverlaySpec(request, repository) {
 
 function buildAnalogsSpec(request, repository) {
   const market = repository.market(request.marketId);
+  const marketName = trimTrailingPunctuation(market.title ?? market.id);
   const analogs = repository.analogsForMarket(request.marketId);
   const marketIds = analogs.map((analog) => analog.targetMarketId);
 
@@ -164,7 +166,7 @@ function buildAnalogsSpec(request, repository) {
       },
       {
         type: 'agentNarrative',
-        text: `These resolved markets are the curated analog set for ${market.title ?? market.id}. Treat the pattern match as a comparison prompt rather than a forecast.`,
+        text: `These resolved markets are the curated analog set for ${marketName}. Treat the pattern match as a comparison prompt rather than a forecast.`,
         confidence: marketIds.length > 0 ? 'medium' : 'low',
         caveat: 'The analog set is hand curated for the prototype and is not a statistical similarity score.',
         evidence: marketIds.map((id) => {
@@ -179,27 +181,110 @@ function buildAnalogsSpec(request, repository) {
 function resolveOverlayIds(request, repository) {
   const explicitIds = normalizeStringArray(request.context.overlayIds ?? [], 'context.overlayIds');
   if (explicitIds.length > 0) {
-    for (const id of explicitIds) {
-      if (!repository.seriesById.has(id)) {
-        throw new BadRequestError(`Unknown overlay series "${id}".`);
-      }
-    }
-    return explicitIds;
+    return uniqueOverlayIds(explicitIds, request, repository);
   }
 
-  const question = request.question.toLowerCase();
-  if (question.includes('wti')) {
-    const wti = repository.seriesEntry('wti_crude') ?? repository.series.find((series) => {
-      const text = `${series.id} ${series.title ?? ''}`.toLowerCase();
-      return text.includes('wti');
-    });
-    if (wti) {
-      return [wti.id];
-    }
-    throw new BadRequestError('WTI overlay requested, but no WTI series exists in the seed dataset.');
+  const candidates = overlayCandidatesForMarket(request, repository);
+  const questionMatch = matchOverlayCandidate(request.question, candidates);
+  if (questionMatch) {
+    return [questionMatch.id];
   }
 
-  throw new BadRequestError('Overlay intent requires context.overlayIds or a supported overlay question such as "Overlay WTI crude".');
+  const available = candidates.find((candidate) => !request.activeLayers.includes(candidate.id)) ?? candidates[0];
+  if (available) {
+    return [available.id];
+  }
+
+  const market = repository.market(request.marketId);
+  throw new BadRequestError(
+    `No overlay series is available for "${market.title ?? market.id}". Add an event.seriesIds external series or analog entry in the seed data, or use the analogs intent.`,
+  );
+}
+
+function overlayCandidatesForMarket(request, repository) {
+  const candidates = [];
+  const seen = new Set([request.baseSeries.id]);
+
+  function addSeries(series) {
+    if (!series || seen.has(series.id)) {
+      return;
+    }
+    seen.add(series.id);
+    candidates.push(series);
+  }
+
+  for (const event of repository.eventsForMarket(request.marketId)) {
+    for (const seriesId of normalizeStringArray(event.seriesIds ?? [], `event(${event.id}).seriesIds`)) {
+      addSeries(repository.seriesEntry(seriesId));
+    }
+  }
+
+  for (const analog of repository.analogsForMarket(request.marketId)) {
+    try {
+      addSeries(repository.getRequiredProbabilitySeries(analog.targetMarketId));
+    } catch {
+      // Seed validation ensures the market exists; if it has no probability
+      // trace, it is not usable as an overlay comparison.
+    }
+  }
+
+  return candidates;
+}
+
+function matchOverlayCandidate(question, candidates) {
+  const ignored = new Set([
+    'compare',
+    'comparison',
+    'data',
+    'latest',
+    'market',
+    'move',
+    'odds',
+    'overlay',
+    'series',
+    'show',
+  ]);
+  const words = String(question ?? '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length >= 3 && !ignored.has(word));
+  if (words.length === 0) {
+    return null;
+  }
+
+  return candidates.find((candidate) => {
+    const haystack = `${candidate.id} ${candidate.label ?? ''} ${candidate.title ?? ''} ${candidate.source ?? ''}`.toLowerCase();
+    return words.some((word) => haystack.includes(word));
+  });
+}
+
+function uniqueOverlayIds(ids, request, repository) {
+  const result = [];
+  const seen = new Set();
+  for (const id of ids) {
+    if (!repository.seriesById.has(id)) {
+      throw new BadRequestError(`Unknown overlay series "${id}".`);
+    }
+    if (id === request.baseSeries.id) {
+      throw new BadRequestError(`Overlay series "${id}" is already the base probability series.`);
+    }
+    if (!seen.has(id)) {
+      seen.add(id);
+      result.push(id);
+    }
+  }
+  if (result.length === 0) {
+    throw new BadRequestError('Overlay intent requires at least one overlay series.');
+  }
+  return result;
+}
+
+function seriesLabel(series) {
+  return series?.label ?? series?.title ?? series?.id ?? 'selected series';
+}
+
+function trimTrailingPunctuation(value) {
+  return String(value).replace(/[.!?]+$/u, '');
 }
 
 function selectEvidenceEvents(request, repository) {

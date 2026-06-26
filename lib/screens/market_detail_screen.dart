@@ -10,6 +10,7 @@ import '../render/render_data.dart'
 import '../widgets/ask_bar.dart';
 import '../widgets/evidence_drawer.dart';
 import '../widgets/layer_rail.dart';
+import '../widgets/vantage_surface.dart';
 
 class MarketDetailScreen extends ConsumerStatefulWidget {
   const MarketDetailScreen({required this.marketId, super.key});
@@ -22,14 +23,32 @@ class MarketDetailScreen extends ConsumerStatefulWidget {
 
 class _MarketDetailScreenState extends ConsumerState<MarketDetailScreen> {
   final List<ComponentSpec> _agentComponents = <ComponentSpec>[];
-  final List<LayerDescriptor> _layers = <LayerDescriptor>[
-    LayerDescriptor(
+  final List<LayerDescriptor> _layers = <LayerDescriptor>[_baseLayer()];
+  bool _agentPending = false;
+  String? _agentError;
+
+  static LayerDescriptor _baseLayer() {
+    return LayerDescriptor(
       id: 'base',
       label: 'Probability',
       color: VColors.lBinary,
       kind: 'base',
-    ),
-  ];
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant MarketDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.marketId == widget.marketId) {
+      return;
+    }
+    _agentComponents.clear();
+    _layers
+      ..clear()
+      ..add(_baseLayer());
+    _agentPending = false;
+    _agentError = null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,14 +75,14 @@ class _MarketDetailScreenState extends ConsumerState<MarketDetailScreen> {
               ],
             );
 
-            return Stack(
+            return Column(
               children: [
-                Positioned.fill(
+                Expanded(
                   child: DashboardView(
                     spec: mergedSpec,
                     data: data,
                     callbacks: VantageRenderCallbacks(
-                      onExplainWindow: _explainWindow,
+                      onExplainWindow: (range) => _explainWindow(range, data),
                       onEvidenceTap: (evidence) {
                         showEvidenceDrawer(
                           context,
@@ -74,19 +93,33 @@ class _MarketDetailScreenState extends ConsumerState<MarketDetailScreen> {
                     ),
                   ),
                 ),
-                Positioned(
-                  left: VSpace.l,
-                  right: VSpace.l,
-                  bottom: MediaQuery.paddingOf(context).bottom + VSpace.l,
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    VSpace.l,
+                    0,
+                    VSpace.l,
+                    MediaQuery.paddingOf(context).bottom + VSpace.l,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      if (_agentError case final message?) ...[
+                        _AgentErrorBanner(message: message),
+                        const SizedBox(height: VSpace.s),
+                      ],
                       LayerRail(
                         layers: _layers,
-                        onAddLayer: () => _submitAsk('Overlay WTI crude'),
+                        onAddLayer: _agentPending
+                            ? null
+                            : () => _submitOverlay(data),
                       ),
                       const SizedBox(height: VSpace.s),
-                      AskBar(onSubmitted: _submitAsk),
+                      AskBar(
+                        enabled: !_agentPending,
+                        loading: _agentPending,
+                        suggestions: _askSuggestions(data),
+                        onSubmitted: (question) => _submitAsk(question, data),
+                      ),
                     ],
                   ),
                 ),
@@ -102,140 +135,307 @@ class _MarketDetailScreenState extends ConsumerState<MarketDetailScreen> {
     );
   }
 
-  void _explainWindow(IndexRange range) {
-    final repository = switch (ref.read(seedRepositoryProvider)) {
-      AsyncData(:final value) => value,
-      _ => null,
-    };
-    if (repository == null) {
+  void _explainWindow(IndexRange range, MarketBundle data) {
+    final baseSeriesId = _baseProbabilitySeriesId(data);
+    if (baseSeriesId == null) {
+      _showAgentError('Unable to resolve the base probability series.');
       return;
     }
-    final market = repository.market(widget.marketId);
-    final events = repository.eventsForMarket(widget.marketId);
-    final selectedEvents = events.take(2).toList(growable: false);
-    final eventLabels = selectedEvents
-        .map((event) => event.label)
-        .join(' and ');
+
+    _sendAgentRequest(
+      AgentRequest(
+        marketId: widget.marketId,
+        intent: AgentIntent.explainMove,
+        question: 'Explain the selected window',
+        activeLayers: _activeLayerSeriesIds(data),
+        context: <String, Object?>{
+          'window': <int>[range.start, range.end],
+        },
+      ),
+      data,
+    );
+  }
+
+  void _submitAsk(String question, MarketBundle data) {
+    if (_agentPending) {
+      return;
+    }
+
+    final lower = question.toLowerCase();
+    final intent = _intentForQuestion(lower, data);
+    if (intent == null) {
+      _showAgentError(_capabilityCopy(data));
+      return;
+    }
+
+    final context = <String, Object?>{};
+    if (intent == AgentIntent.overlay) {
+      final overlay = _overlayCandidateForQuestion(lower, data);
+      if (overlay == null) {
+        _showAgentError(_noOverlayCopy(data));
+        return;
+      }
+      context['overlayIds'] = <String>[overlay.id];
+    }
+
+    _sendAgentRequest(
+      AgentRequest(
+        marketId: widget.marketId,
+        intent: intent,
+        question: question,
+        activeLayers: _activeLayerSeriesIds(data),
+        context: context,
+      ),
+      data,
+    );
+  }
+
+  void _submitOverlay(MarketBundle data) {
+    final overlay = _preferredOverlayCandidate(data);
+    if (overlay == null) {
+      _showAgentError(_noOverlayCopy(data));
+      return;
+    }
+    _submitAsk('Overlay ${overlay.label}', data);
+  }
+
+  AgentIntent? _intentForQuestion(String lowerQuestion, MarketBundle data) {
+    if (lowerQuestion.contains('analog') || lowerQuestion.contains('similar')) {
+      return AgentIntent.analogs;
+    }
+    if (lowerQuestion.contains('overlay') ||
+        lowerQuestion.contains('compare') ||
+        lowerQuestion.contains('comparison') ||
+        _overlayCandidateForQuestion(lowerQuestion, data) != null) {
+      return AgentIntent.overlay;
+    }
+    if (lowerQuestion.contains('explain') ||
+        lowerQuestion.contains('why') ||
+        lowerQuestion.contains('move') ||
+        lowerQuestion.contains('window') ||
+        lowerQuestion.contains('happened')) {
+      return AgentIntent.explainMove;
+    }
+    return null;
+  }
+
+  List<String> _askSuggestions(MarketBundle data) {
+    return <String>[
+      'Explain latest move',
+      if (_preferredOverlayCandidate(data) case final overlay?)
+        'Overlay ${overlay.label}',
+      if (data.analogsForMarket(widget.marketId).isNotEmpty)
+        'Show similar resolved markets',
+    ];
+  }
+
+  DataSeries? _preferredOverlayCandidate(MarketBundle data) {
+    final candidates = data.overlayCandidatesForMarket(widget.marketId);
+    for (final candidate in candidates) {
+      if (_layers.every((layer) => layer.id != candidate.id)) {
+        return candidate;
+      }
+    }
+    return candidates.isEmpty ? null : candidates.first;
+  }
+
+  DataSeries? _overlayCandidateForQuestion(
+    String lowerQuestion,
+    MarketBundle data,
+  ) {
+    final candidates = data.overlayCandidatesForMarket(widget.marketId);
+    final inactiveCandidates = candidates
+        .where(
+          (candidate) => _layers.every((layer) => layer.id != candidate.id),
+        )
+        .toList(growable: false);
+    final eligibleCandidates = inactiveCandidates.isEmpty
+        ? candidates
+        : inactiveCandidates;
+    for (final candidate in eligibleCandidates) {
+      final haystack = '${candidate.id} ${candidate.label} ${candidate.source}'
+          .toLowerCase();
+      if (_words(lowerQuestion).any(haystack.contains)) {
+        return candidate;
+      }
+    }
+    if (lowerQuestion.contains('overlay') ||
+        lowerQuestion.contains('compare') ||
+        lowerQuestion.contains('comparison')) {
+      return eligibleCandidates.isEmpty ? null : eligibleCandidates.first;
+    }
+    return null;
+  }
+
+  Iterable<String> _words(String value) {
+    const ignored = <String>{
+      'compare',
+      'comparison',
+      'data',
+      'latest',
+      'market',
+      'move',
+      'odds',
+      'overlay',
+      'series',
+      'show',
+    };
+    return value
+        .split(RegExp(r'[^a-z0-9]+'))
+        .where((word) => word.length >= 3 && !ignored.contains(word));
+  }
+
+  String _capabilityCopy(MarketBundle data) {
+    final actions = <String>[
+      'explain moves',
+      if (_preferredOverlayCandidate(data) != null) 'overlay a seeded series',
+      if (data.analogsForMarket(widget.marketId).isNotEmpty)
+        'show similar resolved markets',
+    ];
+    return 'Vantage can ${_joinCopy(actions)} for this seeded market.';
+  }
+
+  String _noOverlayCopy(MarketBundle data) {
+    final market = data.market(widget.marketId);
+    return 'No overlay series is available for ${market.title}. Try explaining a move or showing similar resolved markets.';
+  }
+
+  String _joinCopy(List<String> values) {
+    if (values.isEmpty) {
+      return 'answer seeded-market questions';
+    }
+    if (values.length == 1) {
+      return values.single;
+    }
+    if (values.length == 2) {
+      return '${values.first} or ${values.last}';
+    }
+    return '${values.take(values.length - 1).join(', ')}, or ${values.last}';
+  }
+
+  Future<void> _sendAgentRequest(
+    AgentRequest request,
+    MarketBundle data,
+  ) async {
+    if (_agentPending) {
+      return;
+    }
 
     setState(() {
-      _agentComponents.add(
-        ComponentSpec.agentNarrative(
-          text: eventLabels.isEmpty
-              ? 'The selected window moved as recorded in the bundled trace.'
-              : 'The selected window moved around $eventLabels in the bundled trace.',
-          confidence: selectedEvents.isEmpty
-              ? Confidence.low
-              : Confidence.medium,
-          caveat:
-              'This scaffold ties the explanation to curated event metadata; it does not infer causality.',
-          evidence: [
-            for (final event in selectedEvents)
-              Evidence(
-                label: event.label,
-                ref: event.ref,
-                sourceUrl: event.sourceUrl,
-              ),
-            Evidence(label: market.ticker, ref: 'market:${market.id}'),
-          ],
-        ),
-      );
+      _agentPending = true;
+      _agentError = null;
+    });
+
+    try {
+      final response = await ref.read(agentClientProvider).ask(request);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _agentComponents.addAll(response.components);
+        _syncLayersFromComponents(response.components, data);
+        _agentError = null;
+      });
+    } on Object catch (error) {
+      if (!mounted) {
+        return;
+      }
+      _showAgentError(_formatAgentError(error));
+    } finally {
+      if (mounted) {
+        setState(() => _agentPending = false);
+      }
+    }
+  }
+
+  List<String> _activeLayerSeriesIds(MarketBundle data) {
+    final ids = <String>[];
+    final baseSeriesId = _baseProbabilitySeriesId(data);
+    if (baseSeriesId != null) {
+      ids.add(baseSeriesId);
+    }
+    for (final layer in _layers) {
+      if (layer.id != 'base' && !ids.contains(layer.id)) {
+        ids.add(layer.id);
+      }
+    }
+    return ids;
+  }
+
+  String? _baseProbabilitySeriesId(MarketBundle data) {
+    try {
+      return data.market(widget.marketId).probabilitySeriesId;
+    } on Object {
+      return null;
+    }
+  }
+
+  void _syncLayersFromComponents(
+    List<ComponentSpec> components,
+    MarketBundle data,
+  ) {
+    for (final component in components) {
+      if (component case NormalizedOverlaySpec(:final overlayIds)) {
+        for (final overlayId in overlayIds) {
+          if (_layers.any((layer) => layer.id == overlayId)) {
+            continue;
+          }
+          _layers.add(
+            LayerDescriptor(
+              id: overlayId,
+              label: _seriesLabel(overlayId, data),
+              color: _layerColor(_layers.length),
+              kind: _seriesKindLabel(overlayId, data),
+            ),
+          );
+        }
+      }
+    }
+  }
+
+  String _seriesLabel(String seriesId, MarketBundle data) {
+    try {
+      return data.series(seriesId).label;
+    } on Object {
+      return seriesId;
+    }
+  }
+
+  String _seriesKindLabel(String seriesId, MarketBundle data) {
+    try {
+      return data.series(seriesId).isExternal ? 'external' : 'comparison';
+    } on Object {
+      return 'layer';
+    }
+  }
+
+  Color _layerColor(int index) {
+    const colors = [
+      VColors.lExternal,
+      VColors.lNumeric,
+      VColors.lMulti,
+      VColors.lNews,
+    ];
+    return colors[index % colors.length];
+  }
+
+  void _showAgentError(String message) {
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _agentError = message;
     });
   }
 
-  void _submitAsk(String question) {
-    final repository = switch (ref.read(seedRepositoryProvider)) {
-      AsyncData(:final value) => value,
-      _ => null,
-    };
-    if (repository == null) {
-      return;
+  String _formatAgentError(Object error) {
+    final text = error.toString();
+    for (final prefix in const ['Exception: ', 'Bad state: ']) {
+      if (text.startsWith(prefix)) {
+        return text.substring(prefix.length);
+      }
     }
-    final market = repository.market(widget.marketId);
-    final lower = question.toLowerCase();
-
-    if (lower.contains('analog') || lower.contains('similar')) {
-      final analogMarketIds = repository
-          .analogsForMarket(widget.marketId)
-          .map((analog) => analog.analogMarketId)
-          .toList(growable: false);
-      setState(() {
-        _agentComponents.add(
-          ComponentSpec.similarResolved(marketIds: analogMarketIds),
-        );
-        _agentComponents.add(
-          ComponentSpec.agentNarrative(
-            text:
-                'These are curated resolved analogs for ${market.ticker}; use them as comparison frames, not forecasts.',
-            confidence: analogMarketIds.isEmpty
-                ? Confidence.low
-                : Confidence.medium,
-            caveat:
-                'The analog list is hand curated for the prototype and is not a statistical similarity score.',
-            evidence: [
-              for (final id in analogMarketIds)
-                Evidence(
-                  label: repository.market(id).ticker,
-                  ref: 'market:$id',
-                ),
-            ],
-          ),
-        );
-      });
-      return;
-    }
-
-    final overlayId = lower.contains('wti') ? 'wti_crude' : null;
-    if (overlayId == null) {
-      setState(() {
-        _agentComponents.add(
-          ComponentSpec.agentNarrative(
-            text: 'The scaffold recognizes overlay and analog requests for P0.',
-            confidence: Confidence.low,
-            caveat:
-                'Wire the backend client to expand this into a broader natural-language agent loop.',
-          ),
-        );
-      });
-      return;
-    }
-
-    final events = repository.eventsForMarket(widget.marketId);
-    setState(() {
-      _layers.add(
-        const LayerDescriptor(
-          id: 'wti_crude',
-          label: 'WTI crude',
-          color: VColors.lExternal,
-          kind: 'external',
-        ),
-      );
-      _agentComponents.add(
-        ComponentSpec.normalizedOverlay(
-          baseSeriesId: market.probabilitySeriesId,
-          overlayIds: const <String>['wti_crude'],
-          normalization: 'zScore',
-          annotations: events.map((event) => event.id).take(3).toList(),
-        ),
-      );
-      _agentComponents.add(
-        ComponentSpec.agentNarrative(
-          text:
-              'WTI crude is added as a normalized external layer beside ${market.ticker}. Read the shared movement as context rather than a causal claim.',
-          confidence: Confidence.medium,
-          caveat:
-              'The overlay is z-scored client-side from bundled seed data; no live ingestion is running.',
-          evidence: [
-            Evidence(label: 'WTI crude', ref: 'series:$overlayId'),
-            for (final event in events.take(2))
-              Evidence(
-                label: event.label,
-                ref: event.ref,
-                sourceUrl: event.sourceUrl,
-              ),
-          ],
-        ),
-      );
-    });
+    return text;
   }
 
   EvidenceItem _evidenceItem(Evidence evidence) {
@@ -245,6 +445,33 @@ class _MarketDetailScreenState extends ConsumerState<MarketDetailScreen> {
       sourceUrl: evidence.sourceUrl,
       description: evidence.note,
       caveat: 'Evidence refs are validated against the bundled seed dataset.',
+    );
+  }
+}
+
+class _AgentErrorBanner extends StatelessWidget {
+  const _AgentErrorBanner({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return VantageSurface(
+      padding: const EdgeInsets.all(VSpace.m),
+      borderColor: VColors.fall.withValues(alpha: 0.7),
+      backgroundColor: VColors.fall.withValues(alpha: 0.1),
+      child: Row(
+        children: [
+          const Icon(Icons.error_outline, color: VColors.fall, size: 18),
+          const SizedBox(width: VSpace.s),
+          Expanded(
+            child: Text(
+              message,
+              style: vUi(13, c: VColors.text).copyWith(height: 1.3),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -10,7 +10,7 @@ class AskBar extends StatefulWidget {
     this.enabled = true,
     this.loading = false,
     this.suggestions = const <String>[
-      'Overlay WTI crude',
+      'Explain latest move',
       'Show similar resolved markets',
     ],
     super.key,
@@ -87,7 +87,9 @@ class _AskBarState extends State<AskBar> {
               Tooltip(
                 message: 'Send',
                 child: IconButton.filled(
-                  onPressed: widget.loading ? null : () => _submit(),
+                  onPressed: widget.enabled && !widget.loading
+                      ? () => _submit()
+                      : null,
                   icon: widget.loading
                       ? const SizedBox.square(
                           dimension: 18,

@@ -38,7 +38,11 @@ final class AgentRequest {
   }
 }
 
-final class AgentClient {
+abstract interface class AgentGateway {
+  Future<DashboardSpec> ask(AgentRequest request);
+}
+
+final class AgentClient implements AgentGateway {
   AgentClient({Dio? dio, String baseUrl = 'http://127.0.0.1:8787'})
     : _dio =
           dio ??
@@ -55,15 +59,32 @@ final class AgentClient {
 
   final Dio _dio;
 
+  @override
   Future<DashboardSpec> ask(AgentRequest request) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      '/agent',
-      data: request.toJson(),
-    );
-    final data = response.data;
-    if (data == null) {
-      throw StateError('Agent returned an empty response.');
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '/agent',
+        data: request.toJson(),
+      );
+      final data = response.data;
+      if (data == null) {
+        throw StateError('Agent returned an empty response.');
+      }
+      return DashboardSpec.fromJson(data);
+    } on DioException catch (error) {
+      final message = _agentErrorMessage(error);
+      throw StateError(message);
     }
-    return DashboardSpec.fromJson(data);
+  }
+
+  String _agentErrorMessage(DioException error) {
+    final data = error.response?.data;
+    if (data case {'error': {'message': final String message}}) {
+      return message;
+    }
+    if (data case {'message': final String message}) {
+      return message;
+    }
+    return error.message ?? 'Agent request failed.';
   }
 }

@@ -64,6 +64,33 @@ final class MarketBundle {
     );
   }
 
+  List<DataSeries> overlayCandidatesForMarket(String marketId) {
+    final value = market(marketId);
+    final candidates = <DataSeries>[];
+    final seen = <String>{value.probabilitySeriesId};
+
+    void addSeries(String seriesId) {
+      if (!seen.add(seriesId)) {
+        return;
+      }
+      final candidate = _seriesById[seriesId];
+      if (candidate != null) {
+        candidates.add(candidate);
+      }
+    }
+
+    for (final event in eventsForMarket(marketId)) {
+      for (final seriesId in event.seriesIds) {
+        addSeries(seriesId);
+      }
+    }
+    for (final analog in analogsForMarket(marketId)) {
+      addSeries(market(analog.analogMarketId).probabilitySeriesId);
+    }
+
+    return List<DataSeries>.unmodifiable(candidates);
+  }
+
   DashboardSpec defaultDashboardFor(String marketId) {
     final value = market(marketId);
     final eventIds = eventsForMarket(
@@ -223,6 +250,10 @@ final class SeedRepository {
   List<EventTick> eventsForMarket(String id) => bundle.eventsForMarket(id);
 
   List<MarketAnalog> analogsForMarket(String id) => bundle.analogsForMarket(id);
+
+  List<DataSeries> overlayCandidatesForMarket(String id) {
+    return bundle.overlayCandidatesForMarket(id);
+  }
 
   DashboardSpec defaultDashboardFor(String marketId) {
     return bundle.defaultDashboardFor(marketId);

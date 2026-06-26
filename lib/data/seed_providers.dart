@@ -4,7 +4,7 @@ import '../models/models.dart';
 import 'agent_client.dart';
 import 'seed_repository.dart';
 
-final agentClientProvider = Provider<AgentClient>((ref) {
+final agentClientProvider = Provider<AgentGateway>((ref) {
   return AgentClient();
 });
 

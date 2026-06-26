@@ -29,6 +29,46 @@ void main() {
     expect(dashboard.components.whereType<OutcomeReplaySpec>(), hasLength(1));
   });
 
+  test('all seeded markets have market-specific dashboards and overlays', () {
+    final bundle = _loadBundleFromDisk();
+    final categories = <String>{};
+
+    for (final market in bundle.markets) {
+      categories.add(market.category);
+      final dashboard = bundle.defaultDashboardFor(market.id);
+      expect(dashboard.baseMarketId, market.id);
+      expect(
+        dashboard.components.whereType<MarketHeroSpec>().single.marketId,
+        market.id,
+      );
+      expect(
+        dashboard.components
+            .whereType<ProbabilityTimelineSpec>()
+            .single
+            .seriesId,
+        market.probabilitySeriesId,
+      );
+      expect(
+        dashboard.components.whereType<OutcomeReplaySpec>().single.marketId,
+        market.id,
+      );
+    }
+
+    expect(categories, containsAll(<String>['Rates', 'Politics', 'Crypto']));
+    expect(
+      bundle.overlayCandidatesForMarket('fed-cut-sep-2024').first.id,
+      ['wti_crude'].single,
+    );
+    expect(
+      bundle.overlayCandidatesForMarket('biden-nominee-2024').first.id,
+      'wti-above-90-jun-2024:prob',
+    );
+    expect(
+      bundle.overlayCandidatesForMarket('btc-100k-2024').first.id,
+      'fed-cut-sep-2024:prob',
+    );
+  });
+
   test('normalization aligns z-score and percent-change points', () {
     final bundle = _loadBundleFromDisk();
     final service = const NormalizationService();

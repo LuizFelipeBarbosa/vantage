@@ -17,11 +17,57 @@ The prototype keeps the generative UI boundary explicit: the backend returns a t
 
 ## Local setup
 
-This workspace did not have the Flutter SDK on `PATH` when scaffolded. Once Flutter
-is available, run:
+Install Flutter and Node.js 20 or newer, then fetch Flutter dependencies:
 
 ```sh
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
-flutter run
 ```
+
+Start the local agent backend in one terminal:
+
+```sh
+cd backend
+npm test
+npm start
+```
+
+Run the Flutter prototype in another terminal:
+
+```sh
+flutter run -d chrome
+```
+
+The app expects the backend at `http://127.0.0.1:8787`. With both processes
+running, the market list, market detail replay, and Ask/agent overlay and analog
+flows work against the bundled seed data.
+
+Useful checks:
+
+```sh
+flutter analyze
+flutter test
+cd backend && npm test
+```
+
+## Updating Seed Markets
+
+The prototype is data-driven from the JSON files in `assets/`:
+
+- `markets.json` defines each market, including `id`, `title`, `category`,
+  `status`, `resolution`, `probabilitySeriesId`, and ordered `eventIds`.
+- `series.json` defines probability series and optional external comparison
+  series. Each supported market needs a probability series referenced by
+  `probabilitySeriesId`.
+- `events.json` defines market-specific replay annotations. Add relevant
+  comparison series to an event's `seriesIds`; the app and backend use those
+  IDs as the first overlay candidates for that market.
+- `analogs.json` defines curated resolved-market comparisons. If a market has
+  no external event-linked series, the backend can overlay an analog market's
+  probability series as a seeded comparison.
+
+When adding or changing a market, keep references consistent across all four
+files: market `eventIds` must exist in `events.json`, event `seriesIds` must
+exist in `series.json`, and analog target markets must exist and have usable
+probability series. Run `flutter test` and `cd backend && npm test` after
+editing seed data; both suites validate these relationships across multiple
+market categories.

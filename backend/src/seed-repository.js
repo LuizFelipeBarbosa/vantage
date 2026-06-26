@@ -5,6 +5,10 @@ import { SeedDataError } from './errors.js';
 
 const REQUIRED_FILES = ['markets.json', 'series.json', 'events.json', 'analogs.json'];
 
+// AgentRepository contract for P0.5 and the future live-data repository:
+// marketsById, seriesById, eventsById maps; market(), seriesEntry(), event();
+// eventsForMarket(), analogsForMarket(), getRequiredProbabilitySeries();
+// hasEvidenceRef(); containsNumberToken().
 export class SeedRepository {
   constructor({ assetsDir, markets, series, events, analogs, raw }) {
     this.assetsDir = assetsDir;
