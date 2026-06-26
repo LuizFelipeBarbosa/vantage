@@ -1,0 +1,121 @@
+[
+  {
+    "id": "fed-cut-sep-2024",
+    "title": "Will the Fed cut rates at the September 2024 meeting?",
+    "category": "Rates",
+    "platform": "Kalshi",
+    "ticker": "KXFEDSEP24CUT",
+    "status": "resolved",
+    "resolution": "yes",
+    "openTime": "2024-07-31T13:30:00Z",
+    "closeTime": "2024-09-18T18:00:00Z",
+    "resolvedTime": "2024-09-18T18:15:00Z",
+    "probabilitySeriesId": "fed-cut-sep-2024:prob",
+    "volume": 18420000,
+    "liquidity": 720000,
+    "spreadBps": 35,
+    "rules": "Resolves YES if the target federal funds rate range is reduced at the September 18, 2024 FOMC decision.",
+    "eventIds": [
+      "jobs_aug_2024",
+      "cpi_aug_2024",
+      "jackson_hole_2024",
+      "jobs_sep_2024",
+      "fomc_sep_2024"
+    ],
+    "tags": ["macro", "rates", "fomc"]
+  },
+  {
+    "id": "biden-nominee-2024",
+    "title": "Will Joe Biden be the Democratic nominee on Election Day 2024?",
+    "category": "Politics",
+    "platform": "Kalshi",
+    "ticker": "KXBIDENNOM24",
+    "status": "resolved",
+    "resolution": "no",
+    "openTime": "2024-06-20T14:00:00Z",
+    "closeTime": "2024-07-21T18:00:00Z",
+    "resolvedTime": "2024-07-21T18:25:00Z",
+    "probabilitySeriesId": "biden-nominee-2024:prob",
+    "volume": 9680000,
+    "liquidity": 510000,
+    "spreadBps": 55,
+    "rules": "Resolves YES if Joe Biden is the Democratic nominee listed on general-election ballots for U.S. president in 2024.",
+    "eventIds": [
+      "debate_2024",
+      "abc_interview_2024",
+      "biden_covid_2024",
+      "biden_withdraws_2024"
+    ],
+    "tags": ["politics", "election", "nomination"]
+  },
+  {
+    "id": "btc-100k-2024",
+    "title": "Will Bitcoin trade at or above $100,000 before 2025?",
+    "category": "Crypto",
+    "platform": "Kalshi",
+    "ticker": "KXBTC100K24",
+    "status": "resolved",
+    "resolution": "yes",
+    "openTime": "2024-11-01T13:30:00Z",
+    "closeTime": "2024-12-05T05:00:00Z",
+    "resolvedTime": "2024-12-05T05:40:00Z",
+    "probabilitySeriesId": "btc-100k-2024:prob",
+    "volume": 7350000,
+    "liquidity": 380000,
+    "spreadBps": 70,
+    "rules": "Resolves YES if a major USD Bitcoin spot market prints at or above 100000.00 before January 1, 2025.",
+    "eventIds": [
+      "us_election_2024",
+      "btc_etf_flow_2024",
+      "btc_100k_print_2024"
+    ],
+    "tags": ["crypto", "bitcoin", "threshold"]
+  },
+  {
+    "id": "wti-above-90-jun-2024",
+    "title": "Will WTI crude settle above $90 on June 28, 2024?",
+    "category": "Energy",
+    "platform": "Kalshi",
+    "ticker": "KXWTI90JUN24",
+    "status": "resolved",
+    "resolution": "no",
+    "openTime": "2024-04-05T13:30:00Z",
+    "closeTime": "2024-06-28T20:30:00Z",
+    "resolvedTime": "2024-06-28T21:00:00Z",
+    "probabilitySeriesId": "wti-above-90-jun-2024:prob",
+    "volume": 4120000,
+    "liquidity": 260000,
+    "spreadBps": 80,
+    "rules": "Resolves YES if the NYMEX WTI front-month settlement is greater than $90.00 on June 28, 2024.",
+    "eventIds": [
+      "middle_east_risk_apr_2024",
+      "eia_build_may_2024",
+      "opec_june_2024",
+      "wti_settle_jun_2024"
+    ],
+    "tags": ["energy", "oil", "commodities"]
+  },
+  {
+    "id": "fed-cut-jul-2026",
+    "title": "Will the Fed cut rates by the July 2026 meeting?",
+    "category": "Rates",
+    "platform": "Kalshi",
+    "ticker": "KXFEDJUL26CUT",
+    "status": "live",
+    "resolution": null,
+    "openTime": "2026-05-01T13:30:00Z",
+    "closeTime": "2026-07-29T18:00:00Z",
+    "resolvedTime": null,
+    "probabilitySeriesId": "fed-cut-jul-2026:prob",
+    "volume": 2260000,
+    "liquidity": 315000,
+    "spreadBps": 65,
+    "rules": "Resolves YES if the target federal funds rate range is reduced at or before the July 29, 2026 FOMC decision.",
+    "eventIds": [
+      "may_jobs_2026",
+      "june_fomc_2026",
+      "pce_june_2026"
+    ],
+    "tags": ["macro", "rates", "live"]
+  }
+]

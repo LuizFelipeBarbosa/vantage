@@ -1,0 +1,192 @@
+[
+  {
+    "id": "jobs_aug_2024",
+    "marketId": "fed-cut-sep-2024",
+    "ts": "2024-08-02T12:30:00Z",
+    "label": "Jobs",
+    "description": "July payrolls and unemployment data shifted September cut pricing higher.",
+    "sourceName": "BLS",
+    "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_08022024.pdf",
+    "seriesIds": ["fed-cut-sep-2024:prob", "wti_crude"]
+  },
+  {
+    "id": "cpi_aug_2024",
+    "marketId": "fed-cut-sep-2024",
+    "ts": "2024-08-14T12:30:00Z",
+    "label": "CPI",
+    "description": "July CPI data kept disinflation on track but did not fully settle cut-size expectations.",
+    "sourceName": "BLS",
+    "sourceUrl": "https://www.bls.gov/news.release/archives/cpi_08142024.pdf",
+    "seriesIds": ["fed-cut-sep-2024:prob", "wti_crude"]
+  },
+  {
+    "id": "jackson_hole_2024",
+    "marketId": "fed-cut-sep-2024",
+    "ts": "2024-08-23T14:00:00Z",
+    "label": "Powell",
+    "description": "The Jackson Hole speech was read as confirming a September easing bias.",
+    "sourceName": "Federal Reserve",
+    "sourceUrl": "https://www.federalreserve.gov/newsevents/speech/powell20240823a.htm",
+    "seriesIds": ["fed-cut-sep-2024:prob", "wti_crude"]
+  },
+  {
+    "id": "jobs_sep_2024",
+    "marketId": "fed-cut-sep-2024",
+    "ts": "2024-09-06T12:30:00Z",
+    "label": "Jobs",
+    "description": "August employment data left the cut call intact while debate moved to 25 versus 50 bps.",
+    "sourceName": "BLS",
+    "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_09062024.pdf",
+    "seriesIds": ["fed-cut-sep-2024:prob", "wti_crude"]
+  },
+  {
+    "id": "fomc_sep_2024",
+    "marketId": "fed-cut-sep-2024",
+    "ts": "2024-09-18T18:00:00Z",
+    "label": "FOMC",
+    "description": "The September FOMC decision resolved the cut market to YES.",
+    "sourceName": "Federal Reserve",
+    "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "seriesIds": ["fed-cut-sep-2024:prob"]
+  },
+  {
+    "id": "debate_2024",
+    "marketId": "biden-nominee-2024",
+    "ts": "2024-06-28T01:00:00Z",
+    "label": "Debate",
+    "description": "The first presidential debate triggered a sharp repricing of nomination risk.",
+    "sourceName": "CPD",
+    "sourceUrl": "https://www.debates.org/",
+    "seriesIds": ["biden-nominee-2024:prob"]
+  },
+  {
+    "id": "abc_interview_2024",
+    "marketId": "biden-nominee-2024",
+    "ts": "2024-07-06T00:00:00Z",
+    "label": "Interview",
+    "description": "A televised interview steadied the market briefly but did not erase withdrawal risk.",
+    "sourceName": "ABC News",
+    "sourceUrl": "https://abcnews.go.com/",
+    "seriesIds": ["biden-nominee-2024:prob"]
+  },
+  {
+    "id": "biden_covid_2024",
+    "marketId": "biden-nominee-2024",
+    "ts": "2024-07-17T21:00:00Z",
+    "label": "Covid",
+    "description": "Campaign pause after a positive COVID test accelerated nomination doubts.",
+    "sourceName": "White House",
+    "sourceUrl": "https://www.whitehouse.gov/",
+    "seriesIds": ["biden-nominee-2024:prob"]
+  },
+  {
+    "id": "biden_withdraws_2024",
+    "marketId": "biden-nominee-2024",
+    "ts": "2024-07-21T18:00:00Z",
+    "label": "Exit",
+    "description": "Biden announced he would not seek the nomination, resolving the market to NO.",
+    "sourceName": "White House",
+    "sourceUrl": "https://www.whitehouse.gov/",
+    "seriesIds": ["biden-nominee-2024:prob"]
+  },
+  {
+    "id": "us_election_2024",
+    "marketId": "btc-100k-2024",
+    "ts": "2024-11-06T06:00:00Z",
+    "label": "Election",
+    "description": "Post-election risk appetite pushed crypto threshold odds sharply higher.",
+    "sourceName": "AP",
+    "sourceUrl": "https://apnews.com/",
+    "seriesIds": ["btc-100k-2024:prob"]
+  },
+  {
+    "id": "btc_etf_flow_2024",
+    "marketId": "btc-100k-2024",
+    "ts": "2024-11-21T21:00:00Z",
+    "label": "ETF flow",
+    "description": "Reported spot ETF inflows reinforced the late-November continuation move.",
+    "sourceName": "Farside Investors",
+    "sourceUrl": "https://farside.co.uk/",
+    "seriesIds": ["btc-100k-2024:prob"]
+  },
+  {
+    "id": "btc_100k_print_2024",
+    "marketId": "btc-100k-2024",
+    "ts": "2024-12-05T05:00:00Z",
+    "label": "$100k",
+    "description": "Bitcoin traded through the $100000 threshold, resolving the market to YES.",
+    "sourceName": "Coinbase",
+    "sourceUrl": "https://www.coinbase.com/",
+    "seriesIds": ["btc-100k-2024:prob"]
+  },
+  {
+    "id": "middle_east_risk_apr_2024",
+    "marketId": "wti-above-90-jun-2024",
+    "ts": "2024-04-12T20:30:00Z",
+    "label": "Risk",
+    "description": "Geopolitical risk kept crude tail pricing elevated in mid-April.",
+    "sourceName": "EIA",
+    "sourceUrl": "https://www.eia.gov/",
+    "seriesIds": ["wti-above-90-jun-2024:prob", "wti_crude"]
+  },
+  {
+    "id": "eia_build_may_2024",
+    "marketId": "wti-above-90-jun-2024",
+    "ts": "2024-05-08T14:30:00Z",
+    "label": "EIA",
+    "description": "Inventory data and softer prompt prices reduced the odds of a $90 settlement.",
+    "sourceName": "EIA",
+    "sourceUrl": "https://www.eia.gov/petroleum/supply/weekly/",
+    "seriesIds": ["wti-above-90-jun-2024:prob", "wti_crude"]
+  },
+  {
+    "id": "opec_june_2024",
+    "marketId": "wti-above-90-jun-2024",
+    "ts": "2024-06-02T16:00:00Z",
+    "label": "OPEC",
+    "description": "OPEC+ guidance failed to restore enough upside pressure for the $90 strike.",
+    "sourceName": "OPEC",
+    "sourceUrl": "https://www.opec.org/",
+    "seriesIds": ["wti-above-90-jun-2024:prob", "wti_crude"]
+  },
+  {
+    "id": "wti_settle_jun_2024",
+    "marketId": "wti-above-90-jun-2024",
+    "ts": "2024-06-28T20:30:00Z",
+    "label": "Settle",
+    "description": "The June 28 settlement was below $90, resolving the market to NO.",
+    "sourceName": "CME Group",
+    "sourceUrl": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.html",
+    "seriesIds": ["wti-above-90-jun-2024:prob", "wti_crude"]
+  },
+  {
+    "id": "may_jobs_2026",
+    "marketId": "fed-cut-jul-2026",
+    "ts": "2026-06-05T12:30:00Z",
+    "label": "Jobs",
+    "description": "May labor data lifted the live July cut path from a low-conviction baseline.",
+    "sourceName": "BLS",
+    "sourceUrl": "https://www.bls.gov/news.release/empsit.htm",
+    "seriesIds": ["fed-cut-jul-2026:prob", "wti_crude"]
+  },
+  {
+    "id": "june_fomc_2026",
+    "marketId": "fed-cut-jul-2026",
+    "ts": "2026-06-17T18:00:00Z",
+    "label": "FOMC",
+    "description": "The June FOMC statement left July optionality alive without resolving the live market.",
+    "sourceName": "Federal Reserve",
+    "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "seriesIds": ["fed-cut-jul-2026:prob", "wti_crude"]
+  },
+  {
+    "id": "pce_june_2026",
+    "marketId": "fed-cut-jul-2026",
+    "ts": "2026-06-25T12:30:00Z",
+    "label": "PCE",
+    "description": "A softer inflation print nudged the live market above the midline.",
+    "sourceName": "BEA",
+    "sourceUrl": "https://www.bea.gov/",
+    "seriesIds": ["fed-cut-jul-2026:prob", "wti_crude"]
+  }
+]

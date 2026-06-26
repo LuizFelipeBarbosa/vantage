@@ -1,0 +1,90 @@
+[
+  {
+    "marketId": "fed-cut-jul-2026",
+    "analogMarketId": "fed-cut-sep-2024",
+    "pattern": "Macro data lifted a rates market above the midline before the policy event.",
+    "takeaway": "The closest resolved analog kept trending after labor data, but the final decision still carried event risk.",
+    "similarity": 0.87,
+    "eventIds": ["may_jobs_2026", "jobs_sep_2024", "fomc_sep_2024"]
+  },
+  {
+    "marketId": "fed-cut-jul-2026",
+    "analogMarketId": "wti-above-90-jun-2024",
+    "pattern": "Early event repricing faded when the external driver failed to confirm the tail outcome.",
+    "takeaway": "Useful as a caution analog: a midline break did not guarantee follow-through.",
+    "similarity": 0.62,
+    "eventIds": ["pce_june_2026", "opec_june_2024", "wti_settle_jun_2024"]
+  },
+  {
+    "marketId": "fed-cut-jul-2026",
+    "analogMarketId": "btc-100k-2024",
+    "pattern": "Momentum accelerated once a threshold market crossed repeated resistance.",
+    "takeaway": "If the live rates market clears the high-50s, the resolved crypto trace shows how quickly a threshold narrative can become self-reinforcing.",
+    "similarity": 0.54,
+    "eventIds": ["june_fomc_2026", "btc_etf_flow_2024", "btc_100k_print_2024"]
+  },
+  {
+    "marketId": "fed-cut-sep-2024",
+    "analogMarketId": "btc-100k-2024",
+    "pattern": "Both traces broke higher after a catalyst and then compressed quickly into resolution.",
+    "takeaway": "The shape is similar, but the domains are unrelated; render this as momentum structure, not causality.",
+    "similarity": 0.63,
+    "eventIds": ["jobs_aug_2024", "btc_etf_flow_2024", "btc_100k_print_2024"]
+  },
+  {
+    "marketId": "fed-cut-sep-2024",
+    "analogMarketId": "wti-above-90-jun-2024",
+    "pattern": "Both show event-driven repricing, but the commodity trace reverted while the rates trace resolved to YES.",
+    "takeaway": "A shared event cadence does not imply a shared outcome.",
+    "similarity": 0.58,
+    "eventIds": ["jackson_hole_2024", "eia_build_may_2024", "wti_settle_jun_2024"]
+  },
+  {
+    "marketId": "biden-nominee-2024",
+    "analogMarketId": "wti-above-90-jun-2024",
+    "pattern": "A high-probability market repriced lower in steps as confirming evidence accumulated.",
+    "takeaway": "The useful similarity is the staircase down, not the domain.",
+    "similarity": 0.74,
+    "eventIds": ["debate_2024", "biden_covid_2024", "eia_build_may_2024"]
+  },
+  {
+    "marketId": "biden-nominee-2024",
+    "analogMarketId": "btc-100k-2024",
+    "pattern": "Both resolved through a late discontinuity rather than a smooth terminal drift.",
+    "takeaway": "The direction is opposite, but both traces reward explicit event ticks near resolution.",
+    "similarity": 0.49,
+    "eventIds": ["biden_withdraws_2024", "btc_100k_print_2024"]
+  },
+  {
+    "marketId": "btc-100k-2024",
+    "analogMarketId": "fed-cut-sep-2024",
+    "pattern": "A threshold market rallied into a scheduled catalyst, then resolved decisively.",
+    "takeaway": "Both analogs need a caveat: the timing was event-aligned, but the underlying drivers were unrelated.",
+    "similarity": 0.68,
+    "eventIds": ["us_election_2024", "jackson_hole_2024", "fomc_sep_2024"]
+  },
+  {
+    "marketId": "btc-100k-2024",
+    "analogMarketId": "biden-nominee-2024",
+    "pattern": "Late headline risk produced a terminal discontinuity.",
+    "takeaway": "Same terminal shape, opposite sign; avoid causal language when rendering this analog.",
+    "similarity": 0.46,
+    "eventIds": ["btc_100k_print_2024", "biden_withdraws_2024"]
+  },
+  {
+    "marketId": "wti-above-90-jun-2024",
+    "analogMarketId": "biden-nominee-2024",
+    "pattern": "A once-plausible YES path decayed as adverse evidence accumulated.",
+    "takeaway": "Both traces make stale or flat windows important because the visible action is concentrated around event ticks.",
+    "similarity": 0.71,
+    "eventIds": ["eia_build_may_2024", "debate_2024", "biden_covid_2024"]
+  },
+  {
+    "marketId": "wti-above-90-jun-2024",
+    "analogMarketId": "fed-cut-sep-2024",
+    "pattern": "Both started near the midline but diverged after macro data clarified the driver.",
+    "takeaway": "The comparison is strongest for explaining divergence, not for predicting direction.",
+    "similarity": 0.53,
+    "eventIds": ["middle_east_risk_apr_2024", "jobs_aug_2024", "fomc_sep_2024"]
+  }
+]

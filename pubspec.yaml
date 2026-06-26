@@ -1,0 +1,35 @@
+name: vantage_p0
+description: Vantage P0 Flutter prototype scaffold.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.9.2
+  fl_chart: ^1.2.0
+  flutter_riverpod: ^3.3.2
+  freezed_annotation: ^3.1.0
+  go_router: ^17.3.0
+  google_fonts: ^8.1.0
+  json_annotation: ^4.12.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.15.0
+  flutter_lints: ^6.0.0
+  freezed: ^3.2.5
+  json_serializable: ^6.14.0
+  riverpod_generator: ^4.0.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/markets.json
+    - assets/series.json
+    - assets/events.json
+    - assets/analogs.json

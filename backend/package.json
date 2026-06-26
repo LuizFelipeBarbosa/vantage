@@ -1,0 +1,21 @@
+{
+  "name": "vantage-agent-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tiny stateless Vantage P0 /agent backend over bundled seed data.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js"
+  },
+  "keywords": [
+    "vantage",
+    "dashboard-spec",
+    "agent"
+  ],
+  "license": "UNLICENSED"
+}

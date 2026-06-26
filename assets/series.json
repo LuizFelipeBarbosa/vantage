@@ -1,0 +1,177 @@
+[
+  {
+    "id": "fed-cut-sep-2024:prob",
+    "kind": "probability",
+    "label": "September cut odds",
+    "source": "Curated Kalshi-style daily close",
+    "unit": "probability",
+    "marketId": "fed-cut-sep-2024",
+    "staleRanges": [
+      {
+        "start": "2024-08-17T00:00:00Z",
+        "end": "2024-08-19T00:00:00Z",
+        "reason": "Weekend and thin pre-Jackson-Hole trading; repeat marks are stale, not interpolated."
+      }
+    ],
+    "points": [
+      {"ts": "2024-07-31T00:00:00Z", "value": 38, "open": 34, "high": 39, "low": 32, "close": 38, "volume": 210000},
+      {"ts": "2024-08-02T00:00:00Z", "value": 55, "open": 41, "high": 57, "low": 39, "close": 55, "volume": 780000},
+      {"ts": "2024-08-05T00:00:00Z", "value": 61, "open": 58, "high": 64, "low": 55, "close": 61, "volume": 520000},
+      {"ts": "2024-08-09T00:00:00Z", "value": 58, "open": 60, "high": 62, "low": 56, "close": 58, "volume": 315000},
+      {"ts": "2024-08-14T00:00:00Z", "value": 63, "open": 59, "high": 65, "low": 57, "close": 63, "volume": 640000},
+      {"ts": "2024-08-16T00:00:00Z", "value": 61, "open": 63, "high": 64, "low": 60, "close": 61, "volume": 225000},
+      {"ts": "2024-08-17T00:00:00Z", "value": 61, "open": 61, "high": 61, "low": 61, "close": 61, "volume": 0, "stale": true},
+      {"ts": "2024-08-18T00:00:00Z", "value": 61, "open": 61, "high": 61, "low": 61, "close": 61, "volume": 0, "stale": true},
+      {"ts": "2024-08-19T00:00:00Z", "value": 62, "open": 61, "high": 63, "low": 60, "close": 62, "volume": 110000, "stale": true},
+      {"ts": "2024-08-23T00:00:00Z", "value": 70, "open": 64, "high": 72, "low": 63, "close": 70, "volume": 860000},
+      {"ts": "2024-08-30T00:00:00Z", "value": 73, "open": 70, "high": 75, "low": 69, "close": 73, "volume": 390000},
+      {"ts": "2024-09-06T00:00:00Z", "value": 79, "open": 73, "high": 81, "low": 71, "close": 79, "volume": 910000},
+      {"ts": "2024-09-11T00:00:00Z", "value": 82, "open": 79, "high": 84, "low": 77, "close": 82, "volume": 680000},
+      {"ts": "2024-09-17T00:00:00Z", "value": 88, "open": 84, "high": 89, "low": 83, "close": 88, "volume": 740000},
+      {"ts": "2024-09-18T00:00:00Z", "value": 100, "open": 89, "high": 100, "low": 88, "close": 100, "volume": 1420000}
+    ]
+  },
+  {
+    "id": "biden-nominee-2024:prob",
+    "kind": "probability",
+    "label": "Biden nominee odds",
+    "source": "Curated Kalshi-style daily close",
+    "unit": "probability",
+    "marketId": "biden-nominee-2024",
+    "staleRanges": [],
+    "points": [
+      {"ts": "2024-06-20T00:00:00Z", "value": 73, "open": 72, "high": 75, "low": 71, "close": 73, "volume": 125000},
+      {"ts": "2024-06-27T00:00:00Z", "value": 70, "open": 73, "high": 74, "low": 69, "close": 70, "volume": 230000},
+      {"ts": "2024-06-28T00:00:00Z", "value": 56, "open": 70, "high": 71, "low": 52, "close": 56, "volume": 1640000},
+      {"ts": "2024-07-02T00:00:00Z", "value": 49, "open": 55, "high": 57, "low": 45, "close": 49, "volume": 820000},
+      {"ts": "2024-07-05T00:00:00Z", "value": 52, "open": 49, "high": 54, "low": 47, "close": 52, "volume": 410000},
+      {"ts": "2024-07-08T00:00:00Z", "value": 46, "open": 51, "high": 52, "low": 44, "close": 46, "volume": 610000},
+      {"ts": "2024-07-11T00:00:00Z", "value": 43, "open": 46, "high": 48, "low": 41, "close": 43, "volume": 575000},
+      {"ts": "2024-07-13T00:00:00Z", "value": 39, "open": 42, "high": 44, "low": 37, "close": 39, "volume": 390000},
+      {"ts": "2024-07-17T00:00:00Z", "value": 30, "open": 38, "high": 39, "low": 28, "close": 30, "volume": 1110000},
+      {"ts": "2024-07-19T00:00:00Z", "value": 22, "open": 30, "high": 31, "low": 19, "close": 22, "volume": 1350000},
+      {"ts": "2024-07-21T00:00:00Z", "value": 0, "open": 20, "high": 23, "low": 0, "close": 0, "volume": 2110000}
+    ]
+  },
+  {
+    "id": "btc-100k-2024:prob",
+    "kind": "probability",
+    "label": "Bitcoin $100k odds",
+    "source": "Curated Kalshi-style daily close",
+    "unit": "probability",
+    "marketId": "btc-100k-2024",
+    "staleRanges": [],
+    "points": [
+      {"ts": "2024-11-01T00:00:00Z", "value": 24, "open": 22, "high": 26, "low": 21, "close": 24, "volume": 180000},
+      {"ts": "2024-11-05T00:00:00Z", "value": 35, "open": 25, "high": 37, "low": 24, "close": 35, "volume": 720000},
+      {"ts": "2024-11-06T00:00:00Z", "value": 48, "open": 37, "high": 51, "low": 34, "close": 48, "volume": 1280000},
+      {"ts": "2024-11-11T00:00:00Z", "value": 55, "open": 49, "high": 58, "low": 47, "close": 55, "volume": 930000},
+      {"ts": "2024-11-13T00:00:00Z", "value": 59, "open": 55, "high": 61, "low": 53, "close": 59, "volume": 640000},
+      {"ts": "2024-11-18T00:00:00Z", "value": 64, "open": 60, "high": 66, "low": 58, "close": 64, "volume": 570000},
+      {"ts": "2024-11-21T00:00:00Z", "value": 70, "open": 64, "high": 72, "low": 63, "close": 70, "volume": 860000},
+      {"ts": "2024-11-25T00:00:00Z", "value": 72, "open": 70, "high": 75, "low": 68, "close": 72, "volume": 520000},
+      {"ts": "2024-11-29T00:00:00Z", "value": 76, "open": 72, "high": 78, "low": 71, "close": 76, "volume": 450000},
+      {"ts": "2024-12-02T00:00:00Z", "value": 83, "open": 76, "high": 85, "low": 74, "close": 83, "volume": 970000},
+      {"ts": "2024-12-04T00:00:00Z", "value": 91, "open": 84, "high": 93, "low": 82, "close": 91, "volume": 1380000},
+      {"ts": "2024-12-05T00:00:00Z", "value": 100, "open": 94, "high": 100, "low": 93, "close": 100, "volume": 1720000}
+    ]
+  },
+  {
+    "id": "wti-above-90-jun-2024:prob",
+    "kind": "probability",
+    "label": "WTI > $90 odds",
+    "source": "Curated Kalshi-style daily close",
+    "unit": "probability",
+    "marketId": "wti-above-90-jun-2024",
+    "staleRanges": [],
+    "points": [
+      {"ts": "2024-04-05T00:00:00Z", "value": 61, "open": 58, "high": 63, "low": 55, "close": 61, "volume": 120000},
+      {"ts": "2024-04-12T00:00:00Z", "value": 69, "open": 62, "high": 72, "low": 60, "close": 69, "volume": 310000},
+      {"ts": "2024-04-19T00:00:00Z", "value": 64, "open": 68, "high": 70, "low": 61, "close": 64, "volume": 205000},
+      {"ts": "2024-05-01T00:00:00Z", "value": 47, "open": 62, "high": 63, "low": 45, "close": 47, "volume": 530000},
+      {"ts": "2024-05-08T00:00:00Z", "value": 35, "open": 46, "high": 48, "low": 33, "close": 35, "volume": 610000},
+      {"ts": "2024-05-17T00:00:00Z", "value": 31, "open": 36, "high": 38, "low": 29, "close": 31, "volume": 240000},
+      {"ts": "2024-05-24T00:00:00Z", "value": 27, "open": 31, "high": 32, "low": 25, "close": 27, "volume": 210000},
+      {"ts": "2024-06-02T00:00:00Z", "value": 22, "open": 27, "high": 29, "low": 20, "close": 22, "volume": 360000},
+      {"ts": "2024-06-07T00:00:00Z", "value": 18, "open": 22, "high": 24, "low": 17, "close": 18, "volume": 290000},
+      {"ts": "2024-06-14T00:00:00Z", "value": 13, "open": 18, "high": 19, "low": 12, "close": 13, "volume": 265000},
+      {"ts": "2024-06-21T00:00:00Z", "value": 8, "open": 13, "high": 14, "low": 7, "close": 8, "volume": 180000},
+      {"ts": "2024-06-28T00:00:00Z", "value": 0, "open": 7, "high": 8, "low": 0, "close": 0, "volume": 520000}
+    ]
+  },
+  {
+    "id": "fed-cut-jul-2026:prob",
+    "kind": "probability",
+    "label": "July 2026 cut odds",
+    "source": "Curated Kalshi-style daily close",
+    "unit": "probability",
+    "marketId": "fed-cut-jul-2026",
+    "staleRanges": [],
+    "points": [
+      {"ts": "2026-05-01T00:00:00Z", "value": 38, "open": 39, "high": 41, "low": 36, "close": 38, "volume": 74000},
+      {"ts": "2026-05-08T00:00:00Z", "value": 36, "open": 38, "high": 39, "low": 34, "close": 36, "volume": 68000},
+      {"ts": "2026-05-15T00:00:00Z", "value": 42, "open": 36, "high": 43, "low": 35, "close": 42, "volume": 128000},
+      {"ts": "2026-05-22T00:00:00Z", "value": 40, "open": 42, "high": 44, "low": 39, "close": 40, "volume": 86000},
+      {"ts": "2026-05-29T00:00:00Z", "value": 44, "open": 40, "high": 46, "low": 39, "close": 44, "volume": 117000},
+      {"ts": "2026-06-05T00:00:00Z", "value": 46, "open": 44, "high": 48, "low": 42, "close": 46, "volume": 184000},
+      {"ts": "2026-06-12T00:00:00Z", "value": 49, "open": 46, "high": 51, "low": 45, "close": 49, "volume": 156000},
+      {"ts": "2026-06-17T00:00:00Z", "value": 51, "open": 48, "high": 53, "low": 47, "close": 51, "volume": 240000},
+      {"ts": "2026-06-22T00:00:00Z", "value": 50, "open": 51, "high": 52, "low": 48, "close": 50, "volume": 98000},
+      {"ts": "2026-06-25T00:00:00Z", "value": 54, "open": 50, "high": 56, "low": 49, "close": 54, "volume": 212000}
+    ]
+  },
+  {
+    "id": "wti_crude",
+    "kind": "external",
+    "label": "WTI crude front-month",
+    "source": "Curated EIA/CME-style daily settlement",
+    "unit": "usdPerBarrel",
+    "marketId": null,
+    "staleRanges": [
+      {
+        "start": "2024-08-17T00:00:00Z",
+        "end": "2024-08-18T00:00:00Z",
+        "reason": "Weekend marks repeat the previous settlement for visual continuity."
+      }
+    ],
+    "points": [
+      {"ts": "2024-04-05T00:00:00Z", "value": 86.91},
+      {"ts": "2024-04-12T00:00:00Z", "value": 85.66},
+      {"ts": "2024-04-19T00:00:00Z", "value": 83.14},
+      {"ts": "2024-05-01T00:00:00Z", "value": 79.0},
+      {"ts": "2024-05-08T00:00:00Z", "value": 78.99},
+      {"ts": "2024-05-17T00:00:00Z", "value": 80.06},
+      {"ts": "2024-05-24T00:00:00Z", "value": 77.72},
+      {"ts": "2024-06-02T00:00:00Z", "value": 76.99},
+      {"ts": "2024-06-07T00:00:00Z", "value": 75.38},
+      {"ts": "2024-06-14T00:00:00Z", "value": 78.45},
+      {"ts": "2024-06-21T00:00:00Z", "value": 80.73},
+      {"ts": "2024-06-28T00:00:00Z", "value": 81.54},
+      {"ts": "2024-07-31T00:00:00Z", "value": 77.91},
+      {"ts": "2024-08-02T00:00:00Z", "value": 73.52},
+      {"ts": "2024-08-05T00:00:00Z", "value": 72.94},
+      {"ts": "2024-08-09T00:00:00Z", "value": 76.84},
+      {"ts": "2024-08-14T00:00:00Z", "value": 76.98},
+      {"ts": "2024-08-16T00:00:00Z", "value": 76.65},
+      {"ts": "2024-08-17T00:00:00Z", "value": 76.65, "stale": true},
+      {"ts": "2024-08-18T00:00:00Z", "value": 76.65, "stale": true},
+      {"ts": "2024-08-19T00:00:00Z", "value": 74.37},
+      {"ts": "2024-08-23T00:00:00Z", "value": 74.83},
+      {"ts": "2024-08-30T00:00:00Z", "value": 73.55},
+      {"ts": "2024-09-06T00:00:00Z", "value": 67.67},
+      {"ts": "2024-09-11T00:00:00Z", "value": 67.31},
+      {"ts": "2024-09-17T00:00:00Z", "value": 71.19},
+      {"ts": "2024-09-18T00:00:00Z", "value": 70.91},
+      {"ts": "2026-05-01T00:00:00Z", "value": 63.42},
+      {"ts": "2026-05-08T00:00:00Z", "value": 61.85},
+      {"ts": "2026-05-15T00:00:00Z", "value": 62.4},
+      {"ts": "2026-05-22T00:00:00Z", "value": 64.1},
+      {"ts": "2026-05-29T00:00:00Z", "value": 60.95},
+      {"ts": "2026-06-05T00:00:00Z", "value": 58.8},
+      {"ts": "2026-06-12T00:00:00Z", "value": 60.25},
+      {"ts": "2026-06-17T00:00:00Z", "value": 62.0},
+      {"ts": "2026-06-22T00:00:00Z", "value": 61.35},
+      {"ts": "2026-06-25T00:00:00Z", "value": 59.7}
+    ]
+  }
+]
